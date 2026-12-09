@@ -287,6 +287,36 @@ python3 tools/send_confirmation.py --send --contact hms1005@kriss.re.kr
 > 공개 저장소이므로 `.gitignore` 에 `*Registration*.csv` 를 넣어 두었습니다. 파일명을 바꿀 때는
 > 이 패턴에 걸리는지 확인하세요.
 
+## 발표자료 공유 안내 메일 발송
+
+행사 뒤 등록자 전원에게 "발표자료를 원하시면 이 메일에 회신해 주세요" 라는 안내를 1인 1통으로
+보내는 스크립트입니다. 명단 정리(공백 제거·중복 합치기·이름 표기)와 발송 계정은 등록확인 메일의
+`tools/send_confirmation.py` 것을 그대로 가져다 쓰므로 두 파일이 같은 폴더에 있어야 합니다.
+
+| 파일 | 내용 |
+|---|---|
+| `tools/send_materials.py` | 발송 (기본은 미리보기) |
+| `tools/mail_materials.html` | 메일 본문 — HTML 판 (국문 → 영문, 요청 버튼 포함) |
+| `tools/mail_materials.txt` | 메일 본문 — 텍스트 판 |
+| `tools/.sent_materials.log` | 발송 기록 (로컬만, 저장소에서 제외) |
+
+```bash
+# 1) 명단 점검 + 미리보기 — 아무것도 보내지 않습니다
+python3 tools/send_materials.py --preview-html /tmp/preview.html
+
+# 2) 본인 주소로 시험 발송
+python3 tools/send_materials.py --send --only 본인주소@kriss.re.kr
+
+# 3) 전체 발송 (한 통마다 2초 간격)
+python3 tools/send_materials.py --send
+```
+
+- 회신은 `Reply-To` 주소로 들어옵니다. 기본값은 보내는 계정이고, 다른 주소로 받으려면
+  `--contact 주소` 를 붙입니다. 본문의 "발표자료 요청하기" 버튼도 같은 주소로 회신 메일을 엽니다.
+- 발송 기록은 등록확인 메일과 따로(`tools/.sent_materials.log`) 남기므로, 확인 메일을 이미 받은
+  사람에게도 정상적으로 발송됩니다. 중간에 끊기면 다시 실행해 이어서 보냅니다.
+- 메일 제목과 행사 날짜 문구는 `tools/send_materials.py` 상단의 `MAIL` 사전에 있습니다.
+
 ## 참고
 
 - 프로그램의 연사와 일정은 확정 전 상태(`TBD`)인 항목이 있으며, 사정에 따라 변경될 수 있습니다.
